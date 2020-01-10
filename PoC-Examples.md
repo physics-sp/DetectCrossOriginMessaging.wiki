@@ -53,6 +53,7 @@
 ### Open site and send a message to it
 ```html
 <html>
+<body>
 <script>
     target = window.open("https://www.example.com/");
     function sendExploit() {
@@ -61,5 +62,6 @@
     }
     setTimeout(sendExploit,3000); // wait 3 seconds to allow the page to load
 </script>
+</body>
 </html>
 ```
