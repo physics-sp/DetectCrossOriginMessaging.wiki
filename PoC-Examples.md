@@ -60,8 +60,7 @@
         payload = {"key1":"val1","key2":"val2"};
         target.postMessage(JSON.stringify(payload),"*");
     }
-    // wait 3 seconds to allow the page to load
-    setTimeout(sendExploit,3000);
+    setTimeout(sendExploit,3000); // wait 3 seconds to allow the page to load
 </script>
 </html>
 ```
