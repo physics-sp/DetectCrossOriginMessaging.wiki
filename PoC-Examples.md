@@ -5,6 +5,7 @@
 <body>
 <script>
     function recvMessage(event){
+        var msg;
         msg  = "Message from : " + event.origin;
         msg += "\nContaining : " + JSON.stringify(event.data);
         alert(msg);
@@ -23,7 +24,7 @@
 <iframe src="https://www.example.com/"></iframe>
 <script>
     function sendExploit() {
-        payload = {"key1":"val1","key2":"val2"};
+        var payload = {"key1":"val1","key2":"val2"};
         target.postMessage(JSON.stringify(payload),"*");
     }
     var target = document.getElementsByTagName("iframe")[0].contentWindow;
@@ -39,12 +40,13 @@
 <body>
 <script>
     function recvMessage(event){
+        var msg;
         msg  = "Message from : " + event.origin;
         msg += "\nContaining : " + JSON.stringify(event.data);
         alert(msg);
     }
     window.addEventListener("message", recvMessage);
-    target = window.open("https://www.example.com/");
+    var target = window.open("https://www.example.com/");
 </script>
 </body>
 </html>
@@ -55,9 +57,9 @@
 <html>
 <body>
 <script>
-    target = window.open("https://www.example.com/");
+    var target = window.open("https://www.example.com/");
     function sendExploit() {
-        payload = {"key1":"val1","key2":"val2"};
+        var payload = {"key1":"val1","key2":"val2"};
         target.postMessage(JSON.stringify(payload),"*");
     }
     setTimeout(sendExploit,3000); // wait 3 seconds to allow the page to load
